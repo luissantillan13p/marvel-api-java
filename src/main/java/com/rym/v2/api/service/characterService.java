@@ -7,6 +7,7 @@ import java.util.Map;
 import org.springframework.stereotype.Service;
 
 import com.rym.v2.api.remote.apiClientRemoteService;
+import com.rym.v2.api.web.model.character;
 import com.rym.v2.api.web.model.dataResponse;
 
 import lombok.RequiredArgsConstructor;
@@ -64,5 +65,41 @@ public class characterService {
         res.setCharacters(charactersList);
         res.setItems(charactersList.size());
         return res;
+    }
+
+    public character getById(Long id){
+       character cha = new character();
+         Map<String, Object> result = remoteService.getById(id);
+          
+            dataResponse.CharactersData charactersData = new dataResponse.CharactersData();
+            charactersData.setId((Integer) result.get("id"));
+            charactersData.setName((String) result.get("name"));
+            charactersData.setStatus((String) result.get("status"));
+            Object originObj = result.get("origin");
+            if (originObj instanceof Map) {
+                Map<String, Object> originMap = (Map<String, Object>) originObj;
+                charactersData.setOrigin((String) originMap.getOrDefault("name", "Unknown"));
+            } else {
+                charactersData.setOrigin("Unknown");
+            }
+            charactersData.setImage((String) result.get("image"));
+            
+
+            //Obtener episodios y agregarlos a una lista inclutendo el nombre del episodio y temporada
+            
+            List<String> episodes = (List<String>) result.get("episode");
+            List<dataResponse.CharactersData.episodeData> episodeList = new ArrayList<>();
+            for(String episodio :  episodes){
+                String idStr = episodio.substring(episodio.lastIndexOf("/") + 1);
+
+                Map<String, Object> episodeData = remoteService.getEpisodeById((long) Integer.parseInt(idStr));
+                dataResponse.CharactersData.episodeData ep = new dataResponse.CharactersData.episodeData();
+                ep.setName((String) episodeData.get("episode") + " - " + episodeData.get("name"));
+                episodeList.add(ep);
+            }
+            charactersData.setEpisodes(episodeList);
+            cha.setData(charactersData);
+          
+          return cha;
     }
 }

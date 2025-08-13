@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.rym.v2.api.service.characterService;
+import com.rym.v2.api.web.model.character;
 import com.rym.v2.api.web.model.dataResponse;
 
 import lombok.AllArgsConstructor;
@@ -30,6 +31,20 @@ public class characterController {
             return  new ResponseEntity<>(response, HttpStatus.OK);
         } catch (Exception e) {
             response = service.getAll(limit);
+            return  new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getCharacterById(@PathVariable Long id) {
+        character response = new character();
+        try {
+            
+            response = service.getById(id);
+            
+            return  new ResponseEntity<>(response, HttpStatus.OK);
+        } catch (Exception e) {
+            
             return  new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
     }

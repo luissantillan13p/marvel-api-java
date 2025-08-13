@@ -10,14 +10,5 @@ import lombok.Setter;
 public class character {
     
     private dataResponse.CharactersData data = new dataResponse.CharactersData();
-    private List<episodeData> episodes;
-
-    @Getter
-    @Setter
-    public static class episodeData{
-        
-        private String name;
-
-    }
 
 }
