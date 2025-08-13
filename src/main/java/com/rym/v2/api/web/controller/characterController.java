@@ -24,28 +24,23 @@ public class characterController {
     @GetMapping("")
     public ResponseEntity<?> getAllCharacters(@RequestParam(required = false, defaultValue = "25") int limit) {
         dataResponse response = new dataResponse();
-        try {
+        
             
             response = service.getAll(limit);
             
-            return  new ResponseEntity<>(response, HttpStatus.OK);
-        } catch (Exception e) {
-            response = service.getAll(limit);
-            return  new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        if(response.getType().equals("ERROR")) {
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
+        return  new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<?> getCharacterById(@PathVariable Long id) {
         character response = new character();
-        try {
-            
-            response = service.getById(id);
-            
+        response = service.getById(id);
+            if(response.getType().equals("ERROR")) {
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+            }
             return  new ResponseEntity<>(response, HttpStatus.OK);
-        } catch (Exception e) {
-            
-            return  new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
-        }
     }
 }

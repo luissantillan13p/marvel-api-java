@@ -7,7 +7,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class character {
+public class character extends response {
     
     private dataResponse.CharactersData data = new dataResponse.CharactersData();
 
